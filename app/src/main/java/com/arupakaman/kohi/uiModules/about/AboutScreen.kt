@@ -52,10 +52,8 @@ fun AboutScreen(onBack: () -> Unit) {
             KohiLogo()
             BodyText(R.string.msg_about_us, Modifier.padding(top = 15.dp))
 
-            if (BuildConfig.isAdsOn || BuildConfig.isFDroid) {
-                // The F-Droid version has no ads to remove, so it only names the paid app.
-                val text = if (BuildConfig.isFDroid) R.string.kohi_pro_on_google_play else R.string.action_get_pro
-                ProButton(text, {
+            if (BuildConfig.isAdsOn) {
+                ProButton(R.string.action_get_pro, {
                     activity.openProVersion()
                     log("Pro_Version", "Clicked")
                 }, Modifier.padding(top = 40.dp))
