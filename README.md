@@ -13,7 +13,7 @@ Kohi – Features
 - Direct toggle via quick settings (add Kohi by editing the quick settings menu)
 - Quick toggle shortcut via home screen
 - Automatic shutdown on low battery
-- Disable when device is locked
+- Disable when device is locked, and optionally enable it again on unlock
 - Auto start service after device start up
 
 Kohi is available on the Google Play Store.  

@@ -84,7 +84,7 @@
             <!-- Reviewed by Google Play: keep in line with the Play Console declaration. -->
             <property
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
-                android:value="Keeps the display awake after the user turns Kohi on, until they turn it off, the battery runs low or the device is locked. Shows an ongoing notification that turns it off." />
+                android:value="Keeps the display awake after the user turns Kohi on, until they turn it off, the battery runs low or the device is locked. If the user chose so in Settings, it comes back on when the device is unlocked. Shows an ongoing notification that turns it off." />
         </service>
 
         <!-- Lets AppCompat remember the app language before Android 13. -->

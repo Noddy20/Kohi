@@ -67,12 +67,6 @@ import com.arupakaman.kohi.utils.AppLanguage
 import com.arupakaman.kohi.utils.setFirebaseAnalyticsLogEvent
 import kotlinx.coroutines.launch
 
-/**
- * Kept off on purpose: "Restore on unlock" is unfinished, so turning its switch on would do nothing.
- * See BroadcastReceiverScreenUnlock for what is missing.
- */
-private const val SHOW_RESTORE_ON_UNLOCK = false
-
 @Composable
 fun SettingsScreen(settings: KohiSettings, onBack: () -> Unit) {
     val context = LocalContext.current
@@ -101,7 +95,8 @@ fun SettingsScreen(settings: KohiSettings, onBack: () -> Unit) {
             SwitchRow(R.string.title_stop_on_lock, R.string.desc_stop_on_lock, settings.stopOnLock) {
                 save("Setting_Stop_On_Lock", it) { setStopOnLock(it) }
             }
-            if (SHOW_RESTORE_ON_UNLOCK) {
+            // Without "Stop on lock" Kohi stays on while locked, so there is nothing to restore.
+            if (settings.stopOnLock) {
                 SwitchRow(R.string.title_restore_on_unlock, R.string.desc_restore_on_unlock, settings.restoreOnUnlock) {
                     save("Setting_Restore_On_Unlock", it) { setRestoreOnUnlock(it) }
                 }
