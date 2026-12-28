@@ -2,7 +2,6 @@ name: Google Play release
 
 # Pushing a tag such as v1.0.7 uploads both apps to the internal track as drafts. The tag must be on main and
 # match versionName. To choose the app or track, run it by hand and pick the tag under "Use workflow from".
-# The secrets it needs are listed in README.md.
 on:
   push:
     tags: ['v*']

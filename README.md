@@ -42,28 +42,7 @@ Needs JDK 17 or newer and Android SDK 37.2.
 
 The Google Play flavours need your own Firebase config in `app/google-services.json`.
 
-Release builds are signed only if `secure.properties` exists in the project root, with `storeFilePathFree`,
-`storeFilePathPro`, `storePassword`, `keyAlias` and `keyPassword`.
-
 Tests: `./gradlew testNoGPlayDebugUnitTest`, and `./gradlew connectedNoGPlayDebugAndroidTest` with a device attached.
-
-## Releasing to Google Play
-
-1. Raise `versionCode` and `versionName` in `app/build.gradle.kts` and merge to `main`.
-2. Tag that commit with the same version and push the tag: `git tag v1.0.7 && git push origin v1.0.7`.
-
-This uploads both apps to the internal track as drafts. The release stops if the tag is not on `main` or does not match
-`versionName`. To choose the app or track, open Actions > Google Play release > Run workflow and pick the tag.
-
-It runs in the `google-play` environment (Settings > Environments), which should allow only tags matching `v*` and
-needs these secrets:
-
-| Secret | Value |
-| --- | --- |
-| `GOOGLE_SERVICES_JSON` | Contents of `app/google-services.json` |
-| `KEYSTORE_FREE_BASE64`, `KEYSTORE_PRO_BASE64` | Each keystore, from `base64 -i <file>` |
-| `STORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD` | Same values as in `secure.properties` |
-| `PLAY_SERVICE_ACCOUNT_JSON` | Key of a Google Cloud service account with release access in Play Console |
 
 We hope this app serves you well.
 
