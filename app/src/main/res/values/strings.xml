@@ -28,8 +28,6 @@
     <string name="email_publisher" translatable="false">arupakamanstudios@gmail.com</string>
     <string name="pro_version_pkg_name" translatable="false">com.arupakaman.kohi.donate</string>
 
-    <string name="kohi_pro_on_google_play" translatable="false">Kohi Pro (Google Play)</string>
-
     <!-- Actions -->
     <string name="action_get_pro">Get Kohi Pro (no ads)</string>
     <string name="action_ad_privacy_options">Ad privacy options</string>
