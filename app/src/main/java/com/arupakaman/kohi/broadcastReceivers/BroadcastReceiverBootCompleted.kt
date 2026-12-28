@@ -24,7 +24,8 @@ class BroadcastReceiverBootCompleted: BroadcastReceiver() {
 
             Intent.ACTION_BOOT_COMPLETED -> launchAsync(context) {
                 if (app.store.settings.first().restoreOnBoot) {
-                    if (app.store.state.first().isOn) app.toast(app.inAppLanguage().getString(R.string.msg_kohi_started))
+                    val state = app.store.state.first()
+                    if (state.isOn || state.wasOnAtLock) app.toast(app.inAppLanguage().getString(R.string.msg_kohi_started))
                     app.controller.resumeIfInterrupted()
                 } else {
                     app.controller.cleanUpIfInterrupted()

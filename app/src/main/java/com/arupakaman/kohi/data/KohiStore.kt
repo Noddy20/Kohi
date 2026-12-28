@@ -21,7 +21,7 @@ data class KohiSettings(
     val restoreOnBoot: Boolean = false,
     val stopOnLock: Boolean = false,
     val stopOnLowBattery: Boolean = true,
-    /** Unfinished feature, see BroadcastReceiverScreenUnlock. */
+    /** Turns Kohi back on at unlock if [stopOnLock] turned it off. */
     val restoreOnUnlock: Boolean = false,
     val themeMode: Int = AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
 )
@@ -33,7 +33,7 @@ data class KohiState(
     /** The user's own screen timeout while Kohi is on, or 0 when there is none to put back. */
     val originalTimeout: Int = 0,
     val clickCount: Int = 0,
-    /** Unfinished feature, see BroadcastReceiverScreenUnlock. */
+    /** Kohi is paused: the lock turned it off, and it comes back on at unlock. */
     val wasOnAtLock: Boolean = false
 )
 
@@ -79,17 +79,17 @@ class KohiStore(
         stateStore.edit {
             it[IS_ON] = true
             it[ORIGINAL_TIMEOUT] = originalTimeout
+            it[WAS_ON_AT_LOCK] = false
         }
     }
 
-    suspend fun setOff() {
+    suspend fun setOff(wasOnAtLock: Boolean = false) {
         stateStore.edit {
             it[IS_ON] = false
             it[ORIGINAL_TIMEOUT] = 0
+            it[WAS_ON_AT_LOCK] = wasOnAtLock
         }
     }
-
-    suspend fun setWasOnAtLock(value: Boolean) = stateStore.set(WAS_ON_AT_LOCK, value)
 
     suspend fun updateClickCount(transform: (Int) -> Int) {
         stateStore.edit { it[CLICK_COUNT] = transform(it[CLICK_COUNT] ?: 0) }
