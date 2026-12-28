@@ -50,10 +50,13 @@ Tests: `./gradlew testNoGPlayDebugUnitTest`, and `./gradlew connectedNoGPlayDebu
 ## Releasing to Google Play
 
 1. Raise `versionCode` and `versionName` in `app/build.gradle.kts` and merge to `main`.
-2. On GitHub, open Actions > Google Play release > Run workflow, and choose the app and track.
+2. Tag that commit with the same version and push the tag: `git tag v1.0.7 && git push origin v1.0.7`.
 
-It uploads a draft to the internal track unless you choose otherwise. It needs these secrets in the `google-play`
-environment (Settings > Environments):
+This uploads both apps to the internal track as drafts. The release stops if the tag is not on `main` or does not match
+`versionName`. To choose the app or track, open Actions > Google Play release > Run workflow and pick the tag.
+
+It runs in the `google-play` environment (Settings > Environments), which should allow only tags matching `v*` and
+needs these secrets:
 
 | Secret | Value |
 | --- | --- |
